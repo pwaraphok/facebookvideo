@@ -32,3 +32,13 @@ jobs:
           name: FacebookVideoDownloader-windows
           path: dist/FacebookVideoDownloader.exe
           if-no-files-found: error
+
+      - name: Publish Windows release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-latest
+          name: Windows Latest Build
+          prerelease: true
+          make_latest: false
+          files: dist/FacebookVideoDownloader.exe
+          generate_release_notes: true
